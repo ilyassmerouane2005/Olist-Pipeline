@@ -1,1 +1,4 @@
 .env.example/
+data/raw
+data_checks.py
+docs/schema/star_schema.drawio
