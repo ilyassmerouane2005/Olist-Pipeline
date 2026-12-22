@@ -1,4 +1,4 @@
- Business Analysis Interpretations
+# Business Analysis Interpretations
 
 ## Methodology & Scope
 
@@ -12,7 +12,7 @@ All indicators below are computed directly from the PostgreSQL data warehouse (`
 
 ---
 
- 0. Executive Overview & Reconciliation
+## 0. Executive Overview & Reconciliation
 
 ### Q0.1 — Global KPI Snapshot (All Orders vs. Delivered Orders)
 All-order totals reconcile exactly with `docs/data_quality.md` at 99,441 orders, 112,650 items, 13,591,643.70 BRL in item revenue, 2,251,909.54 BRL in freight, and 16,008,872.12 BRL in payments. Delivered orders represent 96,478 orders (93,358 unique customers) generating 13,221,498.11 BRL in revenue, with an average item basket of 137.04 BRL, a 6.77% late-delivery rate, and a 4.16 average review score (12.81% unhappy).
@@ -22,7 +22,7 @@ Delivered orders account for 97.02% of order volume and 97.28% of item revenue, 
 
 ---
 
- 1. Sales Analysis
+## 1. Sales Analysis
 
 ### Q1.1 — Monthly Sales Trend (Jan 2017 – Aug 2018)
 Monthly delivered revenue scaled rapidly from 111,798.36 BRL (750 orders) in January 2017 to a Black Friday peak of 987,765.37 BRL (7,289 orders, +52.37% MoM) in November 2017. Throughout 2018, revenue stabilized on a high plateau between 826,437.13 BRL and 977,544.69 BRL per month, while average basket value (124–149 BRL) and items per order (1.11–1.22) remained highly stable.
@@ -47,7 +47,7 @@ Purchasing is strongly weekday-oriented, with Monday through Friday generating 7
 
 ---
 
- 2. Delivery Performance
+## 2. Delivery Performance
 
 ### Q2.1 — Overall Delivery KPIs & Delay Distribution
 Across 96,447 valid delivered orders, average delivery time is 12.50 days (median 10.0, P90 23.0, P95 29.0) and 93.23% arrive on time or early because Olist builds wide safety buffers into its estimates (73.91% arrive more than 7 days early, averaging -11.87 days vs. estimate). However, the 6.77% late tail (6,534 orders) is severe—averaging 10.62 days past the promised date—and includes 1,384 orders (1.43%) arriving 15+ days late after an average 54.57 days in transit.
@@ -66,7 +66,7 @@ Among categories with at least 100 orders, `audio` (11.78% late), `home_confort`
 
 ---
 
- 3. Customer Satisfaction
+## 3. Customer Satisfaction
 
 ### Q3.1 — Review Coverage, Score Distribution & Order Status
 Review response coverage is exceptionally high at 99.23% across all orders (98,673 of 99,441) and 99.33% on delivered orders, with a polarized distribution where 57.77% of reviewed orders receive 5 stars and 11.52% receive 1 star. Non-delivered statuses drag down the overall platform rating (4.09 overall vs. 4.16 delivered), as customers left in `processing` (92.88% unhappy), `unavailable` (84.87%), `invoiced` (82.85%), or `canceled` (76.86%) almost universally leave 1-star ratings.
@@ -91,7 +91,7 @@ Excluding the 71 latest reviews timestamped before the purchase date (`creation_
 
 ---
 
- 4. Seller Performance
+## 4. Seller Performance
 
 ### Q4.1 — Seller Base & Revenue Concentration (Pareto)
 Out of 3,095 registered sellers, 2,970 completed at least one delivered order (125 had none), with an extremely skewed distribution where median seller revenue is 846.18 BRL versus a mean of 4,451.68 BRL and a top seller at 226,987.93 BRL. The top 10% of active sellers (297 sellers) generate 67.11% of delivered revenue and the top 500 sellers (16.84%) generate 78.64%, while the remaining 2,470 long-tail sellers (83.16%) share only 21.36%.
@@ -110,7 +110,7 @@ Only 389 active sellers (13.10%) qualify as Top Performers (late < 5% and score 
 
 ---
 
- 5. Strategic Recommendations (Quantified)
+## 5. Strategic Recommendations (Quantified)
 
 1. **Prioritize the `SP -> RJ` corridor, Northeast logistics, and peak-season buffers to cut late-driven dissatisfaction.**
    Late deliveries represent just 6.66% of reviewed deliveries (6,381 orders) yet generate 32.49% of all unhappy delivered orders (3,983), with unhappiness jumping from 9.26% on-time to 62.42% when late (and 67.68%–80.15% after 4+ days). Focusing carrier redundancy, dispatch monitoring, and realistic peak-period delivery estimates (Nov 2017 hit 12.40% late; Feb–Mar 2018 hit 14.13%–18.96%) on `RJ` (1,495 late orders; `SP -> RJ` alone = 1,152) and the Northeast (1,150 late orders) directly addresses 2,645 late orders—40.5% of all late deliveries nationwide.
