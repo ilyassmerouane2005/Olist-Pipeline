@@ -24,6 +24,7 @@ feature_cols = num_cols + cat_cols
 
 split_idx = int(len(df) * 0.80)
 train_df = df.iloc[:split_idx]
+test_df = df.iloc[split_idx:]
 
 preprocessor = ColumnTransformer([
     ("num", SimpleImputer(strategy="median"), num_cols),
@@ -42,11 +43,11 @@ rf_pipe = Pipeline([
 ])
 rf_pipe.fit(train_df[feature_cols], train_df["mecontent"])
 
-proba_all = rf_pipe.predict_proba(df[feature_cols])[:, 1]
+proba_all = rf_pipe.predict_proba(test_df[feature_cols])[:, 1]
 pred_all = (proba_all >= 0.5).astype(int)
 
 scores_df = pd.DataFrame({
-    "order_id": df["order_id"],
+    "order_id": test_df["order_id"],
     "probability": np.round(proba_all, 4),
     "predicted_class": pred_all,
     "calculated_at": pd.Timestamp.now()
