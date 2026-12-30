@@ -152,14 +152,14 @@ CREATE TABLE dw.score_mecontentement (
     PRIMARY KEY (order_id, calculated_at));
 
 -- ============ LOAD CSV FILES INTO SRC ============
-COPY src.orders FROM 'C:/Olist-Pipeline/data/raw/olist_orders_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
-COPY src.order_items FROM 'C:/Olist-Pipeline/data/raw/olist_order_items_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
-COPY src.order_payments FROM 'C:/Olist-Pipeline/data/raw/olist_order_payments_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
-COPY src.order_reviews FROM 'C:/Olist-Pipeline/data/raw/olist_order_reviews_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
-COPY src.customers FROM 'C:/Olist-Pipeline/data/raw/olist_customers_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
-COPY src.sellers FROM 'C:/Olist-Pipeline/data/raw/olist_sellers_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
-COPY src.products FROM 'C:/Olist-Pipeline/data/raw/olist_products_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
-COPY src.category_translation FROM 'C:/Olist-Pipeline/data/raw/product_category_name_translation.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.orders FROM 'data/raw/olist_orders_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.order_items FROM 'data/raw/olist_order_items_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.order_payments FROM 'data/raw/olist_order_payments_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.order_reviews FROM 'data/raw/olist_order_reviews_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.customers FROM 'data/raw/olist_customers_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.sellers FROM 'data/raw/olist_sellers_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.products FROM 'data/raw/olist_products_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
+\copy src.category_translation FROM 'data/raw/product_category_name_translation.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8');
 
 -- ============ CHECK ============
 SELECT 'orders' AS table_name, COUNT(*) AS row_count FROM src.orders

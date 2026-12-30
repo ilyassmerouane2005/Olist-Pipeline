@@ -325,7 +325,7 @@ SELECT
     freight_to_price_pct,
     avg_item_price_brl
 FROM ranked
-WHERE revenue_rank <= 15
+WHERE revenue_rank <= 10
    OR category_en = 'unknown'
 ORDER BY revenue_rank, category_en;
 
