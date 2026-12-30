@@ -15,6 +15,7 @@ psql -U postgres -d olist_dw -v ON_ERROR_STOP=1 -f sql/creation.sql
 psql -U postgres -d olist_dw -v ON_ERROR_STOP=1 -f sql/etl.sql
 psql -U postgres -d olist_dw -f sql/quality_checks.sql
 psql -U postgres -d olist_dw -f sql/analyse.sql
+psql -U postgres -d olist_dw -f sql/analyse_complement.sql
 ```
 
 ## Modèle
