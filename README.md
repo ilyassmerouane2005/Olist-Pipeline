@@ -30,21 +30,35 @@ Power BI (dashbord/olist.pbix) ──► Tableaux de bord décisionnels & suivi 
 
 ```text
 Olist-Pipeline/
+├── dashbord/
+│   ├── screenshots/
+│   │   ├── clients_a_risque.png  # Capture : suivi des clients à risque
+│   │   ├── direction.png         # Capture : vue direction
+│   │   └── operations.png        # Capture : vue opérations
+│   └── olist.pbix                # Tableau de bord interactif Power BI
 ├── data/
 │   ├── README.md                 # Instructions de téléchargement du jeu de données
-│   └── raw/                      # Fichiers CSV bruts issus de Kaggle
-├── sql/
-│   ├── creation.sql              # Création du schéma et des tables de l'entrepôt
-│   ├── etl.sql                   # Chargement, nettoyage et transformation des données
-│   ├── quality_checks.sql        # Contrôles d'intégrité et de qualité des données
-│   ├── analyse.sql               # Requêtes analytiques principales (KPI métier)
-│   └── analyse_complement.sql    # Analyses complémentaires approfondies
+│   └── raw/                      # Fichiers CSV bruts (à créer localement, ignoré par Git)
+├── docs/
+│   ├── schema/                   # Schémas de la base / entrepôt de données
+│   ├── data_quality.md           # Documentation sur la qualité des données
+│   ├── interpretations.md        # Interprétations des résultats et analyses
+│   └── justification.md          # Justification des choix méthodologiques
 ├── ml/
 │   ├── mecontentement.ipynb      # Exploration (EDA), entraînement et évaluation des modèles
-│   └── score.py                  # Calcul des scores de risque et écriture dans PostgreSQL
-├── dashbord/
-│   └── olist.pbix                # Tableau de bord interactif Power BI
-└── README.md
+│   ├── score.py                  # Calcul des scores de risque et écriture dans PostgreSQL
+│   └── training_set.sql          # Requête SQL du jeu d'entraînement
+├── report/
+│   └── Rapport_BI_Olist.pdf      # Rapport final du projet
+├── sql/
+│   ├── analyse.sql               # Requêtes analytiques principales (KPI métier)
+│   ├── analyse_complement.sql    # Analyses complémentaires approfondies
+│   ├── creation.sql              # Création du schéma et des tables de l'entrepôt
+│   ├── etl.sql                   # Chargement, nettoyage et transformation des données
+│   └── quality_checks.sql        # Contrôles d'intégrité et de qualité des données
+├── .gitignore                    # Fichiers exclus du suivi Git
+├── README.md                     # Documentation principale du projet
+└── design.md                     # Conception du projet et de l'entrepôt de données
 ```
 
 ---
@@ -59,7 +73,7 @@ Olist-Pipeline/
 
 ## Mise en place des données
 
-1. Télécharger le jeu de données **Brazilian E-Commerce Public Dataset by Olist** sur Kaggle (voir `data/README.md`).
+1. Télécharger le jeu de données **Brazilian E-Commerce Public Dataset by Olist** sur Kaggle (voir [`data/README.md`](data/README.md)).
 2. Placer l'ensemble des fichiers `.csv` dans le répertoire `data/raw/`.
 
 ---
@@ -106,6 +120,8 @@ jupyter notebook ml/mecontentement.ipynb
 python ml/score.py
 ```
 
+*(La requête de préparation des données d'entraînement est disponible dans [`ml/training_set.sql`](ml/training_set.sql).)*
+
 Vérification rapide de l'alimentation en base :
 
 ```bash
@@ -114,8 +130,21 @@ psql -U postgres -d olist_dw -c "SELECT COUNT(*), ROUND(AVG(probability), 4) FRO
 
 ### 3. Visualisation sous Power BI
 
-1. Ouvrir le fichier `dashbord/olist.pbix` avec **Power BI Desktop**.
+1. Ouvrir le fichier [`dashbord/olist.pbix`](dashbord/olist.pbix) avec **Power BI Desktop**.
 2. Cliquer sur **Actualiser** après l'exécution de `ml/score.py` pour charger les données et les scores de mécontentement à jour.
+
+---
+
+## Aperçu du tableau de bord
+
+### Direction
+![Tableau de bord — Direction](dashbord/screenshots/direction.png)
+
+### Opérations
+![Tableau de bord — Opérations](dashbord/screenshots/operations.png)
+
+### Clients à risque
+![Tableau de bord — Clients à risque](dashbord/screenshots/clients_a_risque.png)
 
 ---
 
@@ -140,3 +169,25 @@ psql -U postgres -d olist_dw -c "SELECT COUNT(*), ROUND(AVG(probability), 4) FRO
   * `nb_items` (nombre d'articles) : **8,54 %**
   * `total_freight` (frais de livraison) : **6,05 %**
 * **Sortie opérationnelle :** table `dw.score_mecontentement` contenant **95 832** scores (moyenne brute des probabilités : `0.4032`, relevée par l'usage de `class_weight="balanced"` ; à exploiter comme score de classement du risque ou à calibrer si un taux de probabilité réel est requis).
+
+---
+
+## Documentation & Rapport
+
+* **Conception :** [`design.md`](design.md)
+* **Schémas :** [`docs/schema/`](docs/schema/)
+* **Qualité des données :** [`docs/data_quality.md`](docs/data_quality.md)
+* **Interprétations :** [`docs/interpretations.md`](docs/interpretations.md)
+* **Justifications :** [`docs/justification.md`](docs/justification.md)
+* **Rapport complet (PDF) :** [`report/Rapport_BI_Olist.pdf`](report/Rapport_BI_Olist.pdf)
+
+---
+
+## Auteurs
+
+| Auteur | Affiliation |
+| :--- | :--- |
+| **Merouane Ilyass** | ENSA Tétouan |
+| **Louragli Mohamed Ali** | ENSA Tétouan |
+| **Ibnsalah Dirar** | ENSA Tétouan |
+| **Ouazzaba El Mehdi** | ENSA Tétouan |.
